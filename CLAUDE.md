@@ -42,7 +42,8 @@ Altarun-app/
 │   ├── data/mock/                # Jeu de démo fct_activities.json (généré par scripts/)
 │   ├── templates/                # Templates Jinja2 (login, clubs, settings, admin, ...)
 │   ├── static/css|images/
-│   ├── static/js/                # metrics.js (KPI), charts.js (SVG), dashboard.js (page d'accueil), studio.js (Studio KPI), coach.js (chat Coach IA)
+│   ├── static/js/                # metrics.js (KPI), charts.js (SVG), dashboard.js (page d'accueil), studio.js (Studio KPI), coach.js (chat Coach IA),
+│   │                             # theme.js (ambiances), backdrop.js (fond carte), shell.js (barre du haut, popovers, mode cadre iPad)
 │   ├── requirements.txt
 │   └── Dockerfile                # Expose le port 5001, gunicorn
 │
@@ -130,7 +131,8 @@ git branch -a                 # main, dev_louis, dev_aurel, ajout-cartes, dev-no
 ### Dashboard (page d'accueil)
 
 - Toute définition de KPI vit dans `frontend/static/js/metrics.js` (une formule = un endroit). Ne pas recalculer un KPI dans `dashboard.js`.
-- Les couleurs de sport sont fixes (ordre de `SPORTS`) et validées daltonisme : ne jamais les réattribuer selon le filtre.
+- Les couleurs de sport sont fixes (ordre de `SPORTS`) à l'intérieur d'un thème (`theme.js`) : ne jamais les réattribuer selon le filtre. Un thème = une ambiance de carte, un verre, un seul accent.
+- L'accueil est une seule page sans défilement (format tablette) : les analyses détaillées vivent dans les panneaux coulissants (`SHEETS` de `dashboard.js`). Une carte ajoutée à un renderer de sport doit être rangée dans un panneau, sinon elle n'apparaît nulle part.
 - Le front ne lit que le contrat `fct_activities` via `GET /dashboard/data`. Pour brancher la vraie donnée : `DASHBOARD_SOURCE=bigquery` + route API `GET /bigquery-data/activities/<username>` (à implémenter dans `api/services/bigquery_service.py`).
 - Studio KPI : ajouter une mesure ou une dimension = une entrée dans `MEASURES` / `DIMS` de `studio.js` (fonction JS + expression SQL BigQuery équivalente). Les dimensions croisées sont calculées dans `enrich()` de `dashboard.js`.
 - Après modification du générateur : `python scripts/generate_mock_activities.py && pytest tests/frontend`.
