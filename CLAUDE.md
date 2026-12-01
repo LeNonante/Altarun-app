@@ -40,11 +40,12 @@ Altarun-app/
 │   │   ├── big_query_requests.py
 │   │   └── dashboard_data.py     # Source du dashboard (mock|bigquery) + validation du contrat fct_activities
 │   ├── data/mock/                # Jeu de démo fct_activities.json (généré par scripts/)
-│   ├── templates/                # Templates Jinja2 (login, clubs, settings, admin, ...)
+│   ├── templates/                # Templates Jinja2 (_app.html = coque commune ; index, coach, clubs, settings, login, admin, ...)
 │   ├── static/css|images/
 │   ├── static/js/                # metrics.js (KPI), charts.js (SVG), dashboard.js (page d'accueil), studio.js (Studio KPI), coach.js (chat Coach IA),
 │   │                             # theme.js (ambiances), weather.js (météo Open-Meteo -> ambiance auto), backdrop.js (fond carte + pluie/neige/feuilles), scenery.js (décors par sport : golf, tennis, piscine, bloc),
 │   │                             # shell.js (barre du haut, popovers, pastille météo, mode cadre iPad)
+│   │                             # page.js + pagebg.js (pages Coach / Clubs / Compte : coque commune, fonds aurore, plan de Troyes, verre dépoli)
 │   ├── requirements.txt
 │   └── Dockerfile                # Expose le port 5001, gunicorn
 │
