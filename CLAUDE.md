@@ -43,7 +43,8 @@ Altarun-app/
 │   ├── templates/                # Templates Jinja2 (login, clubs, settings, admin, ...)
 │   ├── static/css|images/
 │   ├── static/js/                # metrics.js (KPI), charts.js (SVG), dashboard.js (page d'accueil), studio.js (Studio KPI), coach.js (chat Coach IA),
-│   │                             # theme.js (ambiances), backdrop.js (fond carte), shell.js (barre du haut, popovers, mode cadre iPad)
+│   │                             # theme.js (ambiances), weather.js (météo Open-Meteo -> ambiance auto), backdrop.js (fond carte + pluie/neige/feuilles),
+│   │                             # shell.js (barre du haut, popovers, pastille météo, mode cadre iPad)
 │   ├── requirements.txt
 │   └── Dockerfile                # Expose le port 5001, gunicorn
 │
