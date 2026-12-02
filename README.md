@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **Ce dépôt a déménagé.** Le projet Altarun (application et pipeline de données réunis, historique complet conservé) continue sur **[github.com/Groulor/Altarun](https://github.com/Groulor/Altarun)**. Ce dépôt n'est plus mis à jour.
+
 # Altarun-app
 
 Application web autour de la course à pied basée sur l'API **Strava**.
