@@ -81,6 +81,7 @@ Quand tu ajoutes ou modifies une route qui touche à BigQuery ou aux tokens Stra
 - `Team` : id, name, color, photo, club_id (FK Club, cascade).
 - `club_membership` : table d'association User ↔ Club (Many-to-Many).
 - `team_membership` : table d'association User ↔ Team (Many-to-Many).
+- `SportProfile` : profil sportif d'un utilisateur (user_id PK/FK cascade, data JSON validé par `api/services/sport_profile.py`, updated_at). Table séparée : créée par `db.create_all()` sans migration.
 
 ## Stack technique
 
@@ -138,6 +139,9 @@ git branch -a                 # main, dev_louis, dev_aurel, ajout-cartes, dev-no
 - Le front ne lit que le contrat `fct_activities` via `GET /dashboard/data`. Pour brancher la vraie donnée : `DASHBOARD_SOURCE=bigquery` + route API `GET /bigquery-data/activities/<username>` (à implémenter dans `api/services/bigquery_service.py`).
 - Studio KPI : ajouter une mesure ou une dimension = une entrée dans `MEASURES` / `DIMS` de `studio.js` (fonction JS + expression SQL BigQuery équivalente). Les dimensions croisées sont calculées dans `enrich()` de `dashboard.js`.
 - Après modification du générateur : `python scripts/generate_mock_activities.py && pytest tests/frontend`.
+- Mode démo (`DASHBOARD_SOURCE=mock`, exposé aux templates par `demo_mode` et au JS par `#app[data-demo]`) : conversation d'exemple du coach, séances prévues et messages de club calés sur le jeu de démo. Hors démo, rien d'inventé : conseil du coach fondé sur la fraîcheur, éléments masqués quand la donnée manque.
+- Le profil sportif vient du serveur (`GET /users/<username>` → `sport_profile`, injecté dans `#sport-profile-data`) et s'enregistre par `POST /profile/sport` (jeton CSRF en en-tête). L'objectif de course est facultatif (`race: null`) : tout code qui lit `prof.race` doit gérer son absence.
+- Un compte sans activité doit rester utilisable : accueil en étapes (`renderEmptyHome`), coach en état vide (`renderEmpty`). Tester avec un payload `activities: []`.
 
 ## Variables d'environnement
 
