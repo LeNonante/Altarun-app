@@ -17,11 +17,14 @@ Altarun-app/
 ├── docker-compose.yml
 ├── pyproject.toml    # Configuration Ruff (lint/format) + pytest
 ├── tests/            # Tests pytest
+├── docs/             # Architecture cible (docs/architecture) et notes de décision (docs/adr)
 ├── CLAUDE.md         # Contexte projet pour Claude Code
 └── .claude/          # Sub-agents et settings Claude Code
 ```
 
 Plus de détails techniques dans [`CLAUDE.md`](./CLAUDE.md).
+
+Architecture cible du pipeline de données (webhooks Strava, Pub/Sub, BigQuery, dbt, Dagster, Postgres) : [`docs/architecture`](./docs/architecture/README.md), avec une note par décision dans [`docs/adr`](./docs/adr/README.md).
 
 ## Démarrage rapide
 
